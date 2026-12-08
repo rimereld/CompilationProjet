@@ -22,7 +22,13 @@ public class Main {
                  "AJOUTER(sucre, (QUANTITE(farine) + (100 * 2)) / 2);   # imbrication\n" +
                  "RETIRER(lait, QUANTITE(lait) - 10 * 2.5);\n" +
                  "AFFICHER(QUANTITE(farine));\n" +
-                 "AFFICHER(QUANTITE(sucre));";
+                 "AFFICHER(QUANTITE(sucre));\n" +
+                 "RECIPIENT bol CAPACITE 2000;\n" +
+                 "METTRE(farine, bol, 300);\n" +
+                 "METTRE(sucre, bol, QUANTITE(sucre) / 2);   # la moitie du sucre\n" +
+                 "MELANGER(farine, sucre, pate);\n" +
+                 "AFFICHER(CONTENU(bol));\n" +
+                 "AFFICHER(QUANTITE(pate));";
          String RecetteErreur = "# Programme avec des erreurs lexicales\n" +
                  "INGREDIENT beurre QTE 12345678901;\n" +
                  "AJOUTER(beurre, 50 @ 2);\n" +

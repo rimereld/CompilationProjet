@@ -7,8 +7,8 @@ private final int maxIdf=20;
 private final int maxEntier=9;
 private String texte;
 private int pos;
-private int ligne;
-private int colonne;
+private int ligne = 1;
+private int colonne = 1;
 private  List<Token> tokens=new ArrayList<>();
 private int nbErreurs;
 
@@ -25,6 +25,11 @@ motsCles.put("RETIRER",TokenType.MC_RETIRER);
 motsCles.put("VERSER",TokenType.MC_VERSER);
 motsCles.put("AFFICHER",TokenType.MC_AFFICHER);
 motsCles.put("QUANTITE",TokenType.MC_QUANTITE);
+motsCles.put("RECIPIENT",TokenType.MC_RECIPIENT);
+motsCles.put("CAPACITE",TokenType.MC_CAPACITE);
+motsCles.put("METTRE",TokenType.MC_METTRE);
+motsCles.put("CONTENU",TokenType.MC_CONTENU);
+motsCles.put("MELANGER",TokenType.MC_MELANGER);
 
 
 }
@@ -74,7 +79,11 @@ private void remplirSymboles(){
             if (c == ' ' || c == '\t' || c == '\r' || c == '\n') {
                 avancer();
             }
-
+            else if (c == '#') {
+                while (car() != '\n' && car() != '\0') {
+                    avancer();
+                }
+            }
             else if (Character.isLetter(c)) {
                 String lexeme = "";
                 while (Character.isLetterOrDigit(car()) || car() == '_') {
