@@ -124,4 +124,16 @@ private void remplirSymboles(){
     public int getNbErreurs() {
         return nbErreurs;
     }
-}
+    public void afficherToken(List<Token> tokens){
+        System.out.println("LIGNE COL TYPE LEXEME");
+        System.out.println("------------------------------------------");
+        for (Token t : tokens) {
+            System.out.println(t);
+        }
+        System.out.println("------------------------------------------");
+        System.out.printf("%d token(s) reconnu(s), %d erreur(s) lexicale(s)%n",
+                tokens.size() - 1, this.getNbErreurs());
+    }
+    }
+
+
