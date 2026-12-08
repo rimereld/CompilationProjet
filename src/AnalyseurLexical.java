@@ -18,7 +18,7 @@ public AnalyseurLexical(String texte) {
     remplirSymboles();
 }
 private void remplirMotsCles(){
-motsCles.put("INGREDIENTS",TokenType.MC_INGREDIENTS);
+motsCles.put("INGREDIENT",TokenType.MC_INGREDIENT);
 motsCles.put("QTE",TokenType.MC_QTE);
 motsCles.put("AJOUTER",TokenType.MC_AJOUTER);
 motsCles.put("RETIRER",TokenType.MC_RETIRER);
