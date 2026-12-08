@@ -1,13 +1,25 @@
+import java.io.IOException;
+import java.nio.file.*;
+import java.util.*;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
-
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+public class Main {
+    public static void main(String[] args) throws IOException {
+        if (args.length < 1) {
+            System.out.println("Utilisation : java Main programme.rec");
+            return;
+        }
+        String texte = new String(Files.readAllBytes(Paths.get(args[0])), "UTF-8");
+        AnalyseurLexical analyseur = new AnalyseurLexical(texte);
+        List<Token> tokens = analyseur.analyser();
+        System.out.println("LIGNE COL TYPE LEXEME");
+        System.out.println("------------------------------------------");
+        for (Token t : tokens) {
+            System.out.println(t);
+        }
+        System.out.println("------------------------------------------");
+        System.out.printf("%d token(s) reconnu(s), %d erreur(s) lexicale(s)%n",
+                tokens.size() - 1, analyseur.getNbErreurs());
     }
 }

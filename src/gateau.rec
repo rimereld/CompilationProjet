@@ -1,0 +1,11 @@
+# Préparation d'un gâteau
+INGREDIENT farine QTE 500;
+INGREDIENT sucre QTE 200;
+INGREDIENT lait QTE 1000;
+AJOUTER(farine, 250);
+RETIRER(sucre, 50 + 25);
+VERSER(lait, farine, (100 + 50) * 2);
+AJOUTER(sucre, (QUANTITE(farine) + (100 * 2)) / 2);   # imbrication
+RETIRER(lait, QUANTITE(lait) - 10 * 2.5);
+AFFICHER(QUANTITE(farine));
+AFFICHER(QUANTITE(sucre));

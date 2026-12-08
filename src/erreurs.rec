@@ -1,0 +1,5 @@
+# Programme avec des erreurs lexicales
+INGREDIENT beurre QTE 12345678901;
+AJOUTER(beurre, 50 @ 2);
+RETIRER(oeufs_de_poule_bio_extra_frais, 3);
+AFFICHER(QUANTITE(beurre)) $
