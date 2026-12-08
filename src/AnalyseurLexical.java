@@ -74,11 +74,7 @@ private void remplirSymboles(){
             if (c == ' ' || c == '\t' || c == '\r' || c == '\n') {
                 avancer();
             }
-            else if (c == '#') {
-                while (car() != '\n' && car() != '\0') {
-                    avancer();
-                }
-            }
+
             else if (Character.isLetter(c)) {
                 String lexeme = "";
                 while (Character.isLetterOrDigit(car()) || car() == '_') {
